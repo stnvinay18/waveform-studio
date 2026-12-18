@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Waveform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo disp"><span>Waveform</span></div>
+    <button class="ghost" id="theme" type="button">Switch theme</button>
+  </header>
+
+  <div class="hero">
+    <h1 class="disp">Paste a link. <em>Get the sound.</em></h1>
+    <div class="slit" id="hs" aria-hidden="true"></div>
+    <p class="lead">Download a video, pull out the audio, then tell the editor what to change in plain words.</p>
+  </div>
+
+  <div class="steps" role="tablist">
+    <button class="step" role="tab" data-t="0" aria-selected="true"><span class="disp">1</span><span>Download<small>From a link</small></span></button>
+    <button class="step" role="tab" data-t="1" aria-selected="false"><span class="disp">2</span><span>Convert<small>Video to audio</small></span></button>
+    <button class="step" role="tab" data-t="2" aria-selected="false"><span class="disp">3</span><span>AI Studio<small>Edit with a prompt</small></span></button>
+  </div>
+
+  <section class="card" id="p0">
+    <div class="row">
+      <input type="text" id="url" placeholder="Paste a video link here" aria-label="Video link" autocomplete="off">
+      <button class="btn alt" id="paste" type="button">Paste</button>
+      <button class="btn" id="fetch" type="button">Fetch</button>
+    </div>
+    <p class="hint">Works with public links from YouTube, Instagram, X, TikTok, Facebook, Reddit and more. Or <label class="up">upload a file<input type="file" id="file" accept="video/*,audio/*" hidden></label>.</p>
+    <p class="err hidden" id="e0">That doesn’t look like a link. Paste the full address, starting with https://</p>
+    <div class="preview hidden" id="pv">
+      <div class="thumb" id="th" aria-hidden="true">▶</div>
+      <div class="meta">
+        <h3 class="disp" id="pt">Clip title</h3>
+        <p id="pm">YouTube · 3:12 · 1080p available</p>
+        <div class="row">
+          <select id="q" aria-label="Quality"><option>1080p · MP4</option><option>720p · MP4</option><option>480p · MP4</option></select>
+          <button class="btn" id="dl" type="button">Download video</button>
+        </div>
+        <div class="bar hidden" id="bar"><span id="bf"></span></div>
+        <p class="hint hidden" id="bt"></p>
+        <div class="row hidden" id="next0" style="margin-top:12px"><button class="btn alt" id="to1" type="button">Extract audio</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card hidden" id="p1">
+    <div class="row">
+      <select id="fmt" aria-label="Audio format"><option>MP3</option><option>WAV</option><option>AAC</option></select>
+      <select id="br" aria-label="Bitrate"><option>192 kbps</option><option>128 kbps</option><option>320 kbps</option></select>
+      <button class="btn" id="cv" type="button">Convert to audio</button>
+    </div>
+    <p class="hint" id="h1">Using the clip you just downloaded or uploaded.</p>
+    <div class="bar hidden" id="bar1"><span id="bf1"></span></div>
+    <div class="row hidden" id="next1" style="margin-top:12px">
+      <button class="btn" id="to2" type="button">Edit with AI</button>
+      <button class="btn alt" id="save1" type="button">Save audio</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="p2">
+    <audio id="aud" preload="auto"></audio>
+    <div class="stage" id="wave" role="img" aria-label="Audio waveform"></div>
+    <div class="transport">
+      <button class="play" id="play" type="button" aria-label="Play or pause">▶</button>
+      <span id="time">0:00 / 3:12</span>
+    </div>
+    <p class="hint" style="margin:0">Try a suggestion or write your own</p>
+    <div class="chips" id="chips">
+      <button class="chip" type="button">Remove the vocals</button>
+      <button class="chip" type="button">Cut the silences</button>
+      <button class="chip" type="button">Trim the first 20 seconds</button>
+      <button class="chip" type="button">Reduce background noise</button>
+    </div>
+    <div class="row">
+      <input type="text" id="prompt" placeholder="For example: keep only the music" aria-label="Edit instruction" autocomplete="off">
+      <button class="btn" id="apply" type="button">Apply edit</button>
+    </div>
+    <p class="err hidden" id="e2"></p>
+    <ul class="log" id="log"></ul>
+    <p class="empty" id="empty">No edits yet. Each edit is saved as a version you can undo.</p>
+    <div class="row" style="margin-top:18px">
+      <button class="btn alt" id="undo" type="button" disabled>Undo last edit</button>
+      <button class="btn" id="export" type="button">Download audio</button>
+    </div>
+  </section>
+
+  <p class="note">Only download or edit content you own or have permission to use.</p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

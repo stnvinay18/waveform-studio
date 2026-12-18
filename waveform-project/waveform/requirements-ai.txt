@@ -1,0 +1,4 @@
+# Heavy optional packages: vocal separation (Demucs) and word removal (Whisper)
+demucs>=4.0.1
+soundfile>=0.12
+faster-whisper>=1.0
